@@ -98,7 +98,7 @@ function Header ({ openModal }) {
 
   const getDescription = () => {
     switch (location.pathname) {
-      case '/information':
+      case '/':
         return 'Kurumsal'
       case '/works':
         return 'Çalışmalarımız'
@@ -115,7 +115,7 @@ function Header ({ openModal }) {
         <HeaderLeft>
           <Logo />
           <NavLinks>
-            <NavLink to='/information'>Kurumsal</NavLink>
+            <NavLink to='/'>Kurumsal</NavLink>
             <NavLink to='/works'>Çalışmalarımız</NavLink>
             <NavLink to='/examples'>Örnekler</NavLink>
             <NavLink as='button' onClick={openModal}>

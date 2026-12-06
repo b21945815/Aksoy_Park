@@ -81,7 +81,7 @@ function SmallHeader ({ openModal }) {
       <SmallHeaderContent>
         <Logo size="7rem"/>
         <NavLinks>
-          <NavLink to='/information'>Kurumsal</NavLink>
+          <NavLink to='/'>Kurumsal</NavLink>
           <NavLink to='/works'>Çalışmalarımız</NavLink>
           <NavLink to='/examples'>Örnekler</NavLink>
           <NavLink as='button' onClick={openModal}>

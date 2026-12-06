@@ -4,8 +4,10 @@ import { useLocation } from 'react-router-dom'
 // Canonical, sorgu parametrelerini (?category=...) ve sondaki "/" işaretini
 // atar; böylece Google aynı sayfanın farklı adreslerini tek sayfa sayar.
 const SITE_URL = 'https://aksoypark.com.tr'
+// Ana sayfa başlığı index.html'deki <title> ile aynı tutulmalı.
+const HOME_TITLE =
+  'Aksoy Park | Peyzaj, Çocuk Oyun Grupları ve Kent Ekipmanları'
 const PAGE_TITLES = {
-  '/information': 'Kurumsal',
   '/works': 'Çalışmalarımız',
   '/examples': 'Örnekler'
 }
@@ -28,7 +30,7 @@ export default function PageMeta () {
 
   return (
     <>
-      <title>{pageName ? `${pageName} | Aksoy Park` : 'Aksoy Park'}</title>
+      <title>{pageName ? `${pageName} | Aksoy Park` : HOME_TITLE}</title>
       <link rel='canonical' href={SITE_URL + path} />
     </>
   )

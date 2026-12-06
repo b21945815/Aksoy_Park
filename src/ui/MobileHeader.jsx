@@ -105,7 +105,7 @@ function MobileHeader() {
 
   const getDescription = () => {
     switch (location.pathname) {
-      case '/information':
+      case '/':
         return 'Kurumsal';
       case '/works':
         return 'Çalışmalarımız';
@@ -150,7 +150,7 @@ function MobileHeader() {
         <BackButton onClick={toggleMenu}>
           <FiChevronLeft size={30} color="var(--color-grey-900)" />
         </BackButton>
-        <MenuLink to="/information" onClick={toggleMenu}>Kurumsal</MenuLink>
+        <MenuLink to="/" onClick={toggleMenu}>Kurumsal</MenuLink>
         <MenuLink to="/works" onClick={toggleMenu}>Çalışmalarımız</MenuLink>
         <MenuLink to="/examples" onClick={toggleMenu}>Örnekler</MenuLink>
         <MenuLink to="#" onClick={openProducts}>Çocuk Parkı Ürünleri</MenuLink>

@@ -28,8 +28,10 @@ function App () {
         <BrowserRouter>
           <Routes>
             <Route element={<AppLayout />}>
-              <Route index element={<Navigate replace to='information' />} />
-              <Route path='information' element={<Information />} />
+              {/* Ana sayfa doğrudan "/" adresinde; eski /information adresi
+                  Cloudflare'de 301 ile buraya yönlenir (public/_redirects). */}
+              <Route index element={<Information />} />
+              <Route path='information' element={<Navigate replace to='/' />} />
               <Route path='works' element={<Works />} />
               <Route path='examples' element={<Examples />} />
               <Route path="/childrenParkProduct/:categoryName/:itemName" element={<ChildrenParkProduct />} />

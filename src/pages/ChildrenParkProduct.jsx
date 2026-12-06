@@ -4,6 +4,7 @@ import ChildrenParkProductInformation from '../features/childrenParkProducts/Chi
 import { useParams } from 'react-router-dom'
 import Spinner from '../ui/Spinner'
 import styled from 'styled-components'
+import { thumbProps } from '../utils/images'
 
 const Container = styled.div`
   display: flex;
@@ -165,7 +166,7 @@ function ChildrenParkProduct () {
                 {itemData.subUrls?.map((url, index) => (
                   <Thumbnail
                     key={index}
-                    src={url}
+                    {...thumbProps(url)}
                     alt={`${itemData.name} - görsel ${index + 1}`}
                     $isSelected={mainImage === url}
                     onClick={() => handleThumbnailClick(url)}

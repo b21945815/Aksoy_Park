@@ -1,6 +1,7 @@
 import styled from 'styled-components'
 import { useState } from 'react'
 import FullscreenImagePage from '../../ui/FullscreenImagePage'
+import { thumbProps } from '../../utils/images'
 
 const ExampleInfoWrapper = styled.div`
   display: flex;
@@ -64,7 +65,7 @@ export default function ExampleInformation ({ name, link }) {
   return (
     <>
       <ExampleInfoWrapper onClick={() => setFullscreen(true)}>
-        <StyledImage src={link} alt={name} loading='lazy' />
+        <StyledImage {...thumbProps(link)} alt={name} loading='lazy' />
         <TitleContainer>
           <Title>{name}</Title>
         </TitleContainer>

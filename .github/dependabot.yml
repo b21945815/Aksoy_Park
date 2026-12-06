@@ -1,6 +1,8 @@
 # Bağımlılıkları otomatik güncel tutar: Dependabot her hafta kontrol eder ve
-# güncelleme varsa pull request açar. Küçük (minor/patch) güncellemeler tek
-# PR'da toplanır; büyük sürüm (major) atlamaları ayrı PR olarak gelir.
+# güncelleme varsa pull request açar. React paketleri (react, react-dom ve
+# tipleri) birlikte güncellenmek zorunda olduğu için hep aynı PR'da gelir.
+# Diğer küçük (minor/patch) güncellemeler tek PR'da toplanır; büyük sürüm
+# (major) atlamaları ayrı PR olarak gelir.
 # Güvenlik açığı düzeltmeleri bu takvimi beklemeden ayrıca açılır
 # (Settings > Advanced Security > Dependabot security updates).
 version: 2
@@ -14,6 +16,12 @@ updates:
       timezone: "Europe/Istanbul"
     open-pull-requests-limit: 5
     groups:
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
       npm-minor-patch:
         update-types:
           - "minor"

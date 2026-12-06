@@ -33,6 +33,9 @@ function PageNotFound() {
 
   return (
     <StyledPageNotFound>
+      {/* Olmayan adreslerin Google'da ayrı sayfa gibi dizine eklenmesini engeller. */}
+      <title>Sayfa bulunamadı | Aksoy Park</title>
+      <meta name="robots" content="noindex" />
       <Box>
         <Heading as="h1">
           Aradığınız sayfa bulunamadı 😢

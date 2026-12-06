@@ -4,7 +4,7 @@ import { fetchJson } from "../../utils/fetchJson";
 const FILE_URL = "/examples.json";
 
 export function useExamples() {
-  const { data: examples, isLoading, error } = useQuery({
+  const { data: examples, isPending, error } = useQuery({
     queryKey: ["examples"],
     queryFn: async () => {
       try {
@@ -21,5 +21,5 @@ export function useExamples() {
     },
   });
 
-  return { examples, isLoading, error };
+  return { examples, isLoading: isPending, error };
 }

@@ -8,6 +8,7 @@ import Products from '../pages/ChildrenParkProducts'
 import styled from 'styled-components'
 import { AnimatePresence } from 'framer-motion'
 import FloatingButtons from './FloatingButtons'
+import PageMeta from './PageMeta'
 
 const StyledAppLayout = styled.div`
   display: flex;
@@ -99,6 +100,7 @@ function AppLayout () {
 
   return (
     <StyledAppLayout>
+      <PageMeta />
       {isMobile && <MobileHeader />}
       {!isMobile && showSmallHeader && <SmallHeader openModal={openModal} />}
       {!isMobile && <Header openModal={openModal} />}

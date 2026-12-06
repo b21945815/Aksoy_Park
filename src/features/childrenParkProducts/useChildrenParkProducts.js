@@ -21,7 +21,7 @@ function formatItem(item) {
 }
 
 export function useChildrenParkProducts() {
-  const { data: products, isLoading, error } = useQuery({
+  const { data: products, isPending, error } = useQuery({
     queryKey: ["childrenParkProducts"],
     queryFn: async () => {
       try {
@@ -38,5 +38,5 @@ export function useChildrenParkProducts() {
     },
   });
 
-  return { products, isLoading, error };
+  return { products, isLoading: isPending, error };
 }

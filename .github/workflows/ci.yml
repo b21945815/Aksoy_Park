@@ -19,7 +19,8 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          # Cloudflare Pages da aynı dosyayı okur; sürüm tek yerden yönetilir.
+          node-version-file: .nvmrc
           cache: npm
 
       - run: npm ci

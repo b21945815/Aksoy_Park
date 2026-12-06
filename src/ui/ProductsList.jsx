@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import Spinner from './Spinner'
 import FullscreenImagePage from './FullscreenImagePage'
+import { thumbProps } from '../utils/images'
 
 const PageContainer = styled.div`
   display: flex;
@@ -243,7 +244,7 @@ export default function ProductsList ({ useProducts, mainCategory, closeThisPage
                   setFullscreenImageName(item.name)
                 }}
               >
-                <ProductImage src={item.url} alt={item.name} loading='lazy' />
+                <ProductImage {...thumbProps(item.url)} alt={item.name} loading='lazy' />
                 <ProductName>{item.name}</ProductName>
               </ProductCard>
             ))}

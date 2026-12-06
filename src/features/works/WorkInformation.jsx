@@ -60,7 +60,7 @@ export default function WorkInformation ({ name, link }) {
   return (
     <>
       <WorkInfoWrapper onClick={() => setFullscreen(true)}>
-        <StyledImage src={link} alt={name} />
+        <StyledImage src={link} alt={name} loading='lazy' />
         <TitleContainer>
           <Title>{name}</Title>
         </TitleContainer>

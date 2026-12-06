@@ -142,7 +142,7 @@ function MobileHeader() {
           <Logo size="4rem" />
         </LogoContainer>
         <HeaderMenuContainer>
-          <HeaderMenu isAuthenticated={false} />
+          <HeaderMenu />
         </HeaderMenuContainer>
       </StyledHeader>
 

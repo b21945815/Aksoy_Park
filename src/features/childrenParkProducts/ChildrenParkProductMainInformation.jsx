@@ -12,7 +12,7 @@ const Container = styled.div`
 
 const Title = styled.h2`
   color: var(--color-grey-800);
-  border-bottom: 2px solid var(color-grey-100); 
+  border-bottom: 2px solid var(--color-grey-100);
   padding-bottom: 5px;
   margin-bottom: 15px;
 `;

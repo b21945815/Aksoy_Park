@@ -1,4 +1,3 @@
-import React from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
 import { FiX } from 'react-icons/fi'; 
@@ -71,7 +70,7 @@ const ProductPage = ({ onClose, children }) => {
     >
       <ModalOverlay onClick={onClose} />
       <ModalContent>
-        <CloseButton onClick={onClose}>
+        <CloseButton onClick={onClose} aria-label="Kapat">
           <FiX />
         </CloseButton>
         {children}

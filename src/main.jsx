@@ -6,10 +6,8 @@ import ErrorFallback from "./ui/ErrorFallback";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    {
-    }
     <ErrorBoundary
-      FallbackComponent={ErrorFallback} 
+      FallbackComponent={ErrorFallback}
       onReset={() => window.location.replace("/")}
     >
       <App />

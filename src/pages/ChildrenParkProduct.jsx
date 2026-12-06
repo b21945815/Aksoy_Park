@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useChildrenParkProducts } from '../features/childrenParkProducts/useChildrenParkProducts'
 import ChildrenParkProductInformation from '../features/childrenParkProducts/ChildrenParkProductInformation'
 import { useParams } from 'react-router-dom'
@@ -166,7 +166,7 @@ function ChildrenParkProduct () {
                   <Thumbnail
                     key={index}
                     src={url}
-                    alt={`Thumbnail ${index + 1}`}
+                    alt={`${itemData.name} - görsel ${index + 1}`}
                     $isSelected={mainImage === url}
                     onClick={() => handleThumbnailClick(url)}
                   />

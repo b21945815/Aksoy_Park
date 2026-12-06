@@ -1,6 +1,6 @@
-import React from 'react';
 import styled from 'styled-components';
 import { FaWhatsapp } from 'react-icons/fa';
+import { WHATSAPP_URL } from '../utils/contact';
 
 const WhatsappButtonStyled = styled.a`
   background-color: #25D366;
@@ -21,9 +21,10 @@ const WhatsappButtonStyled = styled.a`
 function WhatsappButton() {
   return (
     <WhatsappButtonStyled
-      href="https://wa.me/905366362897"
+      href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label="WhatsApp ile iletişime geç"
     >
       <FaWhatsapp />
     </WhatsappButtonStyled>

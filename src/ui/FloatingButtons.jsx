@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import ScrollToTop from './ScrollToTop';
 import InstagramButton from './InstagramButton';
@@ -6,7 +6,7 @@ import WhatsappButton from './WhatsappButton';
 
 const ButtonContainer = styled.div`
   position: fixed;
-  bottom: ${(props) => props.bottom}px;
+  bottom: ${(props) => props.$bottom}px;
   right: 20px;
   display: flex;
   flex-direction: column;
@@ -52,7 +52,7 @@ function FloatingButtons() {
   }, [isMobile]);
   
   return (
-    <ButtonContainer bottom={bottomSpacing}>
+    <ButtonContainer $bottom={bottomSpacing}>
       <ScrollToTop />
       <InstagramButton />
       <WhatsappButton />

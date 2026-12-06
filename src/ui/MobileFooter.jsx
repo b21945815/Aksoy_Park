@@ -1,5 +1,6 @@
 import styled from 'styled-components'
 import Logo from './Logo'
+import { EMAIL, PHONE_DISPLAY, PHONE_LINK } from '../utils/contact'
 
 const FooterWrapper = styled.div`
   display: flex;
@@ -37,8 +38,8 @@ const MobileFooter = () => {
         <Logo size="8rem"/>
       </LogoWrapper>
       <ContactInfo>
-        <ContactLink href="tel:+905366362897">+90 536 636 28 97</ContactLink>
-        <ContactLink href="mailto:aksoypark@gmail.com">aksoypark@gmail.com</ContactLink>
+        <ContactLink href={PHONE_LINK}>{PHONE_DISPLAY}</ContactLink>
+        <ContactLink href={`mailto:${EMAIL}`}>{EMAIL}</ContactLink>
         <div style={{ fontSize: '1.2rem', color: '#888', marginTop: '0.4rem' }}>Fatih AY tarafından yapılmıştır</div>
       </ContactInfo>
     </FooterWrapper>

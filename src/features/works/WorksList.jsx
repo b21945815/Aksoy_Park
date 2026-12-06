@@ -1,5 +1,5 @@
 import { useWorks } from './useWorks'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Spinner from '../../ui/Spinner'
 import SelectBox from '../../ui/SelectBox'
 import styled from 'styled-components'
@@ -42,16 +42,13 @@ const GridWrapper = styled.div`
 
 const WorksList = () => {
   const { works, isLoading, error } = useWorks()
-  const [selectedCategory, setSelectedCategory] = useState(null)
-
-  useEffect(() => {
-    if (!isLoading && works.length > 0) {
-      setSelectedCategory(works[0].category)
-    }
-  }, [works, isLoading])
+  const [userSelectedCategory, setSelectedCategory] = useState(null)
 
   if (isLoading) return <Spinner />
   if (error) return <div>Resimleri yüklerken hata oluştu</div>
+
+  // Kullanıcı henüz seçim yapmadıysa ilk kategori gösterilir.
+  const selectedCategory = userSelectedCategory ?? works?.[0]?.category ?? null
 
   const categories = works.map(work => work.category)
   const filteredProducts = selectedCategory

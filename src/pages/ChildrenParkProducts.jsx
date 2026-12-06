@@ -1,4 +1,3 @@
-import React from 'react'
 import ProductPage from '../ui/ProductPage'
 import ProductsList from '../ui/ProductsList'
 import { useChildrenParkProducts } from '../features/childrenParkProducts/useChildrenParkProducts'

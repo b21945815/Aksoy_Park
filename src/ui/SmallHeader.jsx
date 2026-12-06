@@ -4,6 +4,7 @@ import Logo from './Logo'
 import ContactInfo from './ContactInfo'
 import HeaderMenu from './HeaderMenu'
 import { Link } from 'react-router-dom'
+import { EMAIL, PHONE_DISPLAY } from '../utils/contact'
 
 const StyledHeader = styled.header`
   background-color: var(--color-grey-100);
@@ -75,7 +76,6 @@ const HamburgerWrapper = styled.div`
 `
 
 function SmallHeader ({ openModal }) {
-
   return (
     <StyledHeader style={{ opacity: 1 }}> 
       <SmallHeaderContent>
@@ -96,9 +96,9 @@ function SmallHeader ({ openModal }) {
           </NavLink>
         </NavLinks>
       </SmallHeaderContent>
-      <ContactInfo phone='+90 536 636 28 97' email='aksoypark@gmail.com' />
+      <ContactInfo phone={PHONE_DISPLAY} email={EMAIL} />
       <NavLinks>
-        <HeaderMenu isAuthenticated={false} />
+        <HeaderMenu />
       </NavLinks>
     </StyledHeader>
   )

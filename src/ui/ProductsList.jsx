@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import Spinner from './Spinner'
 import FullscreenImagePage from './FullscreenImagePage'
@@ -182,21 +182,28 @@ export default function ProductsList ({ useProducts, mainCategory, closeThisPage
   const [fullscreenImage, setFullscreenImage] = useState(null)
   const [fullscreenImageName, setFullscreenImageName] = useState(null)
   const [searchParams, setSearchParams] = useSearchParams()
+  const [syncedWith, setSyncedWith] = useState({ products: null, searchParams: null })
 
-  useEffect(() => {
-    if (!isLoading && products.length > 0) {
-      const categoryFromURL = searchParams.get('category')
+  // Ürünler yüklendiğinde veya URL değiştiğinde seçili kategoriyi ?category=
+  // değerine (yoksa masaüstünde ilk kategoriye) eşitle. Effect yerine render
+  // sırasında yapılıyor; böylece fazladan bir render turu oluşmuyor.
+  if (
+    !isLoading &&
+    products?.length > 0 &&
+    (syncedWith.products !== products || syncedWith.searchParams !== searchParams)
+  ) {
+    setSyncedWith({ products, searchParams })
+    const categoryFromURL = searchParams.get('category')
 
-      if (
-        categoryFromURL &&
-        products.some(p => p.category === categoryFromURL)
-      ) {
-        setSelectedCategory(categoryFromURL)
-      } else if (window.innerWidth >= 769) {
-        setSelectedCategory(products[0].category)
-      }
+    if (
+      categoryFromURL &&
+      products.some(p => p.category === categoryFromURL)
+    ) {
+      setSelectedCategory(categoryFromURL)
+    } else if (window.innerWidth >= 769) {
+      setSelectedCategory(products[0].category)
     }
-  }, [products, isLoading, searchParams])
+  }
 
   if (isLoading) return <Spinner />
   if (error) return <div>Resimleri yüklerken hata oluştu</div>
@@ -236,7 +243,7 @@ export default function ProductsList ({ useProducts, mainCategory, closeThisPage
                   setFullscreenImageName(item.name)
                 }}
               >
-                <ProductImage src={item.url} alt={item.name} />
+                <ProductImage src={item.url} alt={item.name} loading='lazy' />
                 <ProductName>{item.name}</ProductName>
               </ProductCard>
             ))}
@@ -253,8 +260,7 @@ export default function ProductsList ({ useProducts, mainCategory, closeThisPage
           mainCategory={mainCategory}
           closeThisPage={closeThisPage}
           onMobileClose={onMobileClose}
-        >
-        </FullscreenImagePage>
+        />
       )}
     </PageContainer>
   )

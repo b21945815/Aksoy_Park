@@ -1,6 +1,6 @@
-import React from 'react';
 import styled from 'styled-components';
 import { FaInstagram } from 'react-icons/fa';
+import { INSTAGRAM_URL } from '../utils/contact';
 
 const InstagramButtonStyled = styled.a`
   background-color: #E1306C;
@@ -21,9 +21,10 @@ const InstagramButtonStyled = styled.a`
 function InstagramButton() {
   return (
     <InstagramButtonStyled
-      href="https://www.instagram.com/aksoypark"
+      href={INSTAGRAM_URL}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label="Instagram sayfamız"
     >
       <FaInstagram />
     </InstagramButtonStyled>

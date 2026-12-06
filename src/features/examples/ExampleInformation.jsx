@@ -64,7 +64,7 @@ export default function ExampleInformation ({ name, link }) {
   return (
     <>
       <ExampleInfoWrapper onClick={() => setFullscreen(true)}>
-        <StyledImage src={link} alt={name} />
+        <StyledImage src={link} alt={name} loading='lazy' />
         <TitleContainer>
           <Title>{name}</Title>
         </TitleContainer>

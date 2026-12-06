@@ -47,7 +47,9 @@ export default function FullscreenImagePage({ closeFullscreen, link, name, mainC
     e.stopPropagation();
     if (closeThisPage) closeThisPage()
     if (onMobileClose) onMobileClose()
-    navigate(`/${mainCategory}/${selectedCategory}/${name}`)
+    navigate(
+      `/${mainCategory}/${encodeURIComponent(selectedCategory)}/${encodeURIComponent(name)}`
+    )
   }
 
   return (

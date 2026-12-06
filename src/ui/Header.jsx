@@ -1,12 +1,11 @@
 import styled from 'styled-components'
-import PropTypes from 'prop-types'
 import HeaderMenu from './HeaderMenu'
 import HeaderDescription from './HeaderDescription'
-import { useLocation } from 'react-router-dom'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { FiMenu } from 'react-icons/fi'
 import Logo from './Logo'
 import ContactInfo from './ContactInfo'
+import { EMAIL, PHONE_DISPLAY } from '../utils/contact'
 
 const HeaderWrapper = styled.div`
   display: flex;
@@ -132,7 +131,7 @@ function Header ({ openModal }) {
           </NavLinks>
         </HeaderLeft>
         
-        <ContactInfo phone='+90 536 636 28 97' email='aksoypark@gmail.com' />
+        <ContactInfo phone={PHONE_DISPLAY} email={EMAIL} />
         <NavLinks>
           <HeaderMenu/>
         </NavLinks>
@@ -144,7 +143,3 @@ function Header ({ openModal }) {
 }
 
 export default Header
-
-Header.propTypes = {
-  openModal: PropTypes.func.isRequired,
-}

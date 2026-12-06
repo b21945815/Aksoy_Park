@@ -3,7 +3,7 @@ import Header from './Header'
 import MobileFooter from './MobileFooter'
 import MobileHeader from './MobileHeader'
 import SmallHeader from './SmallHeader'
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import Products from '../pages/ChildrenParkProducts'
 import styled from 'styled-components'
 import { AnimatePresence } from 'framer-motion'
@@ -88,11 +88,7 @@ function AppLayout () {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setShowSmallHeader(true)
-      } else {
-        setShowSmallHeader(false)
-      }
+      setShowSmallHeader(window.scrollY > 30)
     }
     window.addEventListener('scroll', handleScroll)
 
@@ -103,14 +99,9 @@ function AppLayout () {
 
   return (
     <StyledAppLayout>
-      {isMobile ? (
-        <MobileHeader />
-      ) : showSmallHeader ? (
-        <SmallHeader openModal={openModal} />
-      ) : (
-        <></>
-      )}
-      {isMobile ? <></> : <Header openModal={openModal} />}
+      {isMobile && <MobileHeader />}
+      {!isMobile && showSmallHeader && <SmallHeader openModal={openModal} />}
+      {!isMobile && <Header openModal={openModal} />}
       <Main>
         <Container>
           <Outlet />

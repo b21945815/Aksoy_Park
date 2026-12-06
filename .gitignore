@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Secrets / local deploy state
+.env
+.env.*
+!.env.example
+.wrangler
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

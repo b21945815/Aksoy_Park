@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { FaArrowUp } from 'react-icons/fa';
 
@@ -45,7 +45,7 @@ function ScrollToTop() {
   }
 
   return (
-    <ScrollToTopButton onClick={scrollToTop}>
+    <ScrollToTopButton onClick={scrollToTop} aria-label="Sayfanın başına dön">
       <FaArrowUp />
     </ScrollToTopButton>
   );

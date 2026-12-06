@@ -35,10 +35,10 @@ function PageNotFound() {
     <StyledPageNotFound>
       <Box>
         <Heading as="h1">
-          The page you are looking for could not be found 😢
+          Aradığınız sayfa bulunamadı 😢
         </Heading>
         <Button onClick={moveBack} size="large">
-          &larr; Go back
+          &larr; Geri dön
         </Button>
       </Box>
     </StyledPageNotFound>
